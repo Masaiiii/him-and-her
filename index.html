@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Him &amp; Her, best friends</title>
+<meta name="description" content="A page for two best friends, him and her: their photos, two BMWs and a place to leave them a note.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..800&family=Funnel+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="container">
+    <a class="wordmark" href="#main" aria-label="Him and Her, back to the top">Him &amp; Her<span class="stripes" aria-hidden="true"><i></i><i></i><i></i></span></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#photos">Photos</a></li>
+        <li><a href="#note">Write them a note</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-head">
+    <div class="container hero__grid">
+      <h1 id="hero-head"><span class="w" style="--i: 0"><span>Him</span></span> <span class="w" style="--i: 1"><span>&amp;</span></span> <span class="w" style="--i: 2"><span>Her.</span></span></h1>
+      <div class="hero__side">
+        <p class="lead">Two best friends, two of a kind, one page.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="#note">Write them a note</a>
+          <a class="btn" href="#photos">See the photos</a>
+        </div>
+      </div>
+      <div class="bento">
+        <div class="stage">
+          <figure class="photo" data-slot="hero" data-alt="Two BMW M cars side by side, one green and one white">
+            <img src="images/bmw-pair.jpg" width="1059" height="1600" alt="Two BMW M cars parked side by side at dusk, a green one in front of a white one" style="object-position: 50% 56%" fetchpriority="high">
+          </figure>
+          <model-viewer src="models/car.glb" alt="Their car in 3D. Drag to turn it." camera-controls disable-zoom interaction-prompt="none" shadow-intensity="1" camera-orbit="35deg 75deg auto" hidden></model-viewer>
+          <p class="stage__hint" hidden>Drag the car to turn it.</p>
+        </div>
+        <figure class="tile">
+          <div class="photo" data-slot="him" data-alt="Him">
+            <img src="images/him.jpg" width="1200" height="1600" alt="Him by a window, hiding his face behind his hands, two watches on his wrists" style="object-position: 50% 40%">
+          </div>
+          <figcaption>Him</figcaption>
+        </figure>
+        <figure class="tile">
+          <div class="photo" data-slot="her" data-alt="Her">
+            <img src="images/her-green-wall.jpg" width="1200" height="1600" alt="Her smiling against a lime green wall, red braids over one shoulder" style="object-position: 50% 40%">
+          </div>
+          <figcaption>Her</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-label="How long they have been friends">
+    <div class="container band__grid">
+      <p>Best friends since <span class="fill" data-fill="year">the year</span></p>
+      <div class="photo band__car" data-slot="car-2" data-alt="A BMW at night">
+        <img src="images/bmw-black.webp" width="1067" height="1600" alt="A black BMW M car on a city street, its headlights glowing red" style="object-position: 50% 68%" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="frames" id="photos" aria-labelledby="frames-head" aria-roledescription="carousel">
+    <div class="container">
+      <h2 id="frames-head">Her, in five frames</h2>
+    </div>
+    <ul class="rail" tabindex="0" aria-label="Photos of her" aria-describedby="rail-hint">
+      <li><div class="photo" data-slot="her-1" data-alt="Her"><img src="images/her-street.jpg" width="1200" height="1600" alt="Her in a black hoodie on a sandy lane, finger on her chin" style="object-position: 50% 35%" loading="lazy"></div></li>
+      <li><div class="photo" data-slot="her-2" data-alt="Her"><img src="images/her-braids.jpg" width="1200" height="1600" alt="Her laughing in blue scrubs, long red braids, beaded bracelets" style="object-position: 60% 40%" loading="lazy"></div></li>
+      <li><div class="photo" data-slot="her-3" data-alt="Her"><img src="images/her-mono.jpg" width="1200" height="1600" alt="Her in black and white, braids held to one side, a small smile" style="object-position: 60% 40%" loading="lazy"></div></li>
+      <li><div class="photo" data-slot="her-4" data-alt="Her"><img src="images/her-glasses.jpg" width="900" height="1600" alt="Her in gold rimmed glasses and blue scrubs, looking down at the camera" style="object-position: 60% 30%" loading="lazy"></div></li>
+      <li><div class="photo" data-slot="her-5" data-alt="Her"><img src="images/her-classroom.jpg" width="1200" height="1600" alt="Her in an empty lecture hall, red twists, a thumb toward the camera" style="object-position: 65% 35%" loading="lazy"></div></li>
+    </ul>
+    <div class="container rail__bar" hidden>
+      <div class="rail__dots" role="group" aria-label="Pick a photo"></div>
+      <p class="rail__count" aria-hidden="true"></p>
+      <div class="rail__arrows">
+        <button class="rail__btn" type="button" data-dir="-1" aria-label="Previous photo"><svg viewBox="0 0 256 256" aria-hidden="true"><polyline points="160 208 80 128 160 48"/></svg></button>
+        <button class="rail__btn" type="button" data-dir="1" aria-label="Next photo"><svg viewBox="0 0 256 256" aria-hidden="true"><polyline points="96 48 176 128 96 208"/></svg></button>
+      </div>
+    </div>
+    <p class="visually-hidden" id="rail-hint">Use the left and right arrow keys to move between the photos.</p>
+    <p class="visually-hidden rail__live" aria-live="polite" aria-atomic="true"></p>
+  </section>
+
+  <section class="note" id="note" aria-labelledby="note-head">
+    <div class="container">
+      <div class="note__head">
+        <h2 id="note-head">Write them a note</h2>
+        <p class="lead">A line for him, for her, or for the two of them. It goes up on the wall for everyone this page is shared with.</p>
+      </div>
+      <form novalidate>
+        <div class="field">
+          <label for="from">Your name</label>
+          <input id="from" name="from" type="text" autocomplete="name" maxlength="40" required>
+        </div>
+        <div class="field">
+          <div class="field__row">
+            <label for="message">Your note</label>
+            <span class="field__count" aria-hidden="true">0/400</span>
+          </div>
+          <textarea id="message" name="message" maxlength="400" required></textarea>
+          <p class="visually-hidden field__live" aria-live="polite"></p>
+        </div>
+        <div class="form__foot">
+          <button class="btn btn--primary" type="submit">Pin the note</button>
+          <p class="form__help" id="note-help" aria-live="polite"></p>
+        </div>
+      </form>
+      <div class="wall" aria-labelledby="wall-head">
+        <h3 id="wall-head">The wall</h3>
+        <p class="wall__status" aria-live="polite">Loading the notes.</p>
+        <ul class="wall__list"></ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <a class="wordmark" href="#main" aria-label="Him and Her, back to the top">Him &amp; Her<span class="stripes" aria-hidden="true"><i></i><i></i><i></i></span></a>
+    <div class="foot__text">
+      <p>Made for two best friends, with their own photos and two cars worth stopping for.</p>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="#photos">Photos</a></li>
+          <li><a href="#note">Write them a note</a></li>
+          <li><a href="#main">Back to the top</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  // the 3D car: load the viewer only once models/car.glb exists
+  const mv = document.querySelector('model-viewer');
+  const hint = document.querySelector('.stage__hint');
+  const show = (on) => { mv.hidden = !on; hint.hidden = !on; };
+  mv.addEventListener('error', () => show(false));
+  fetch(mv.getAttribute('src'), { method: 'HEAD' }).then((r) => {
+    if (!r.ok) return show(false);
+    const s = document.createElement('script');
+    s.type = 'module';
+    s.src = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js';
+    document.head.append(s);
+    show(true);
+  }).catch(() => show(false));
+}
+{
+  // the note wall: notes/<viewer id>, one note per person, newest first
+  const form = document.querySelector('#note form');
+  const fields = [...form.querySelectorAll('input, textarea')];
+  const help = form.querySelector('.form__help');
+  const btn = form.querySelector('button[type="submit"]');
+  const list = document.querySelector('.wall__list');
+  const status = document.querySelector('.wall__status');
+  const fmt = new Intl.DateTimeFormat(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+  let db = null, me = null, owner = false, docs = [], ready = false;
+
+  const lock = (msg) => { fields.forEach((f) => { f.disabled = true; }); btn.disabled = true; help.textContent = msg; };
+  const say = (n) => n === 0 ? 'No notes yet. Be the first to pin one.' : n === 1 ? 'One note pinned.' : `${n} notes pinned.`;
+
+  const render = () => {
+    list.replaceChildren(...docs.map((d) => {
+      const v = d.data() || {};
+      const li = document.createElement('li');
+      li.className = 'pin';
+      const text = document.createElement('p');
+      text.className = 'pin__text';
+      text.textContent = String(v.message || '');
+      const by = document.createElement('p');
+      by.className = 'pin__by';
+      by.textContent = `From ${String(v.from || '').trim() || 'a friend'}`;
+      if (typeof v.at === 'number') {
+        const t = document.createElement('time');
+        t.dateTime = new Date(v.at).toISOString();
+        t.textContent = fmt.format(v.at);
+        by.append(', ', t);
+      }
+      li.append(text, by);
+      if (owner || d.id === me) {
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'pin__del';
+        del.textContent = d.id === me ? 'Take mine down' : 'Take it down';
+        del.addEventListener('click', async () => {
+          del.disabled = true;
+          try { await db.doc(`notes/${d.id}`).delete(); if (d.id === me) { form.reset(); btn.textContent = 'Pin the note'; } }
+          catch { del.disabled = false; status.textContent = 'That note could not be taken down. Try again in a minute.'; }
+        });
+        li.append(del);
+      }
+      return li;
+    }));
+    if (ready) status.textContent = say(docs.length);
+  };
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const bad = fields.find((f) => !f.value.trim());
+    fields.forEach((f) => f.toggleAttribute('aria-invalid', !f.value.trim()));
+    if (bad) { bad.setAttribute('aria-describedby', help.id); help.textContent = bad.id === 'from' ? 'Add your name so they know who it is from.' : 'Write a line or two before you pin it.'; bad.focus(); return; }
+    if (!db) { help.textContent = 'Nothing was saved: notes are kept only on the published page.'; return; }
+    if (!me) { help.textContent = 'Nothing was saved: sign in to claude.ai to pin a note.'; return; }
+    btn.setAttribute('aria-busy', 'true');
+    btn.disabled = true;
+    try {
+      await db.doc(`notes/${me}`).set({ from: form.from.value.trim().slice(0, 40), message: form.message.value.trim().slice(0, 400), at: Date.now() });
+      help.textContent = 'Your note is pinned up for them.';
+      btn.textContent = 'Update your note';
+    } catch (err) {
+      const code = err && err.code;
+      if (code === 'invalid_argument') lock('Nothing was saved: you can read the wall, but pinning a note needs Contributor access to this page.');
+      else if (code === 'quota_exceeded') help.textContent = 'Nothing was saved: the wall is full.';
+      else help.textContent = 'Nothing was saved: that did not go through. Try again in a minute.';
+    } finally {
+      btn.removeAttribute('aria-busy');
+      if (!fields[0].disabled) btn.disabled = false;
+    }
+  });
+
+  (async () => {
+    const offline = () => { status.textContent = 'The wall shows on the published page.'; };
+    if (!window.claude || typeof window.claude.use !== 'function') return offline();
+    db = await window.claude.use('db');
+    if (!db) return offline();
+    const user = await window.claude.use('user');
+    if (user) {
+      me = await user.id();
+      owner = !!(await user.isOwner());
+      if (await user.can('data.write') === false) lock('You can read the wall. Pinning a note needs Contributor access to this page.');
+    }
+    const timer = setTimeout(() => { status.textContent = docs.length ? 'These notes may be out of date: the wall cannot be reached right now.' : 'The wall cannot be reached right now.'; }, 10000);
+    db.collection('notes').orderBy('at', 'desc').limit(120).onSnapshot((snap) => {
+      docs = snap.docs;
+      if (!snap.metadata.fromCache) { clearTimeout(timer); ready = true; }
+      render();
+    }, () => { clearTimeout(timer); status.textContent = 'The wall cannot be reached right now.'; });
+    if (me) {
+      try {
+        const mine = await db.doc(`notes/${me}`).get();
+        const v = mine.exists ? mine.data() : null;
+        if (v && !form.from.value && !form.message.value) { form.from.value = String(v.from || ''); form.message.value = String(v.message || ''); form.message.dispatchEvent(new Event('input')); btn.textContent = 'Update your note'; }
+      } catch { /* the form still works empty */ }
+    }
+  })();
+}
+{
+  // the rail: Previous/Next, a dot per photo and the arrow keys (after 21st.dev's Snap Carousel, on native scroll-snap)
+  const rail = document.querySelector('.rail');
+  const items = [...rail.children];
+  const bar = document.querySelector('.rail__bar');
+  const count = bar.querySelector('.rail__count');
+  const live = document.querySelector('.rail__live');
+  const prev = bar.querySelector('[data-dir="-1"]');
+  const next = bar.querySelector('[data-dir="1"]');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let cur = 0, driving = false, settle = 0, release = 0;
+
+  const paint = (announce) => {
+    items.forEach((li, i) => li.classList.toggle('is-current', i === cur));
+    dots.forEach((d, i) => { if (i === cur) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+    prev.setAttribute('aria-disabled', String(cur === 0));
+    next.setAttribute('aria-disabled', String(cur === items.length - 1));
+    count.textContent = `${cur + 1} of ${items.length}`;
+    if (announce) live.textContent = `Photo ${cur + 1} of ${items.length}`;
+  };
+  const go = (i) => {
+    i = Math.max(0, Math.min(items.length - 1, i));
+    if (i === cur) return;
+    cur = i;
+    driving = true;
+    clearTimeout(release);
+    release = setTimeout(() => { driving = false; }, 900);
+    items[i].scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'nearest', inline: 'start' });
+    paint(true);
+  };
+  const dots = items.map((_, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'rail__dot';
+    b.setAttribute('aria-label', `Show photo ${i + 1} of ${items.length}`);
+    b.addEventListener('click', () => go(i));
+    return b;
+  });
+  bar.querySelector('.rail__dots').append(...dots);
+  [prev, next].forEach((b) => b.addEventListener('click', () => { if (b.getAttribute('aria-disabled') !== 'true') go(cur + Number(b.dataset.dir)); }));
+  rail.addEventListener('keydown', (e) => {
+    const to = { ArrowRight: cur + 1, ArrowLeft: cur - 1, Home: 0, End: items.length - 1 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    go(to);
+  });
+  // a hand scroll picks the photo nearest the rail's start edge
+  rail.addEventListener('scroll', () => {
+    clearTimeout(settle);
+    settle = setTimeout(() => {
+      if (driving) { driving = false; return; }
+      const pad = parseFloat(getComputedStyle(rail).scrollPaddingInlineStart) || 0;
+      let best = 0, gap = Infinity;
+      items.forEach((li, i) => { const d = Math.abs(li.offsetLeft - pad - rail.scrollLeft); if (d < gap) { gap = d; best = i; } });
+      if (rail.scrollLeft > 0 && rail.scrollLeft >= rail.scrollWidth - rail.clientWidth - 2) best = items.length - 1;
+      if (best !== cur) { cur = best; paint(false); }
+    }, 160);
+  }, { passive: true });
+  rail.classList.add('is-live');
+  bar.hidden = false;
+  paint(false);
+}
+{
+  // the note counter, after 21st.dev's "Textarea with character count": counts up, warns near the limit, grows with the note
+  const ta = document.querySelector('#message');
+  const out = document.querySelector('.field__count');
+  const live = document.querySelector('.field__live');
+  const max = Number(ta.getAttribute('maxlength')) || 400;
+  let said = '';
+  const sync = () => {
+    const left = max - ta.value.length;
+    out.textContent = `${ta.value.length}/${max}`;
+    const state = left <= 0 ? 'full' : left <= 40 ? 'near' : '';
+    out.dataset.state = state;
+    if (state !== said) { said = state; live.textContent = state === 'full' ? 'That is the limit for a note.' : state === 'near' ? `${left} characters left.` : ''; }
+    ta.style.height = 'auto';
+    ta.style.height = `${ta.scrollHeight + ta.offsetHeight - ta.clientHeight}px`;
+  };
+  ta.addEventListener('input', sync);
+  ta.form.addEventListener('reset', () => setTimeout(sync));
+  sync();
+}
+{
+  // nav: mark the link for the section in view
+  const links = [...document.querySelectorAll('.nav ul a')];
+  const byId = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      const a = byId.get(e.target.id);
+      if (e.isIntersecting) { links.forEach((l) => l.removeAttribute('aria-current')); a.setAttribute('aria-current', 'true'); }
+      else a.removeAttribute('aria-current');
+    });
+  }, { rootMargin: '-35% 0px -60% 0px' });
+  byId.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+}
+</script>
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+</body>
+</html>
