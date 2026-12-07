@@ -230,16 +230,67 @@
     }
   });
 
+  // off claude.ai (Netlify): the same few calls, served by /api/notes; this browser keeps a random id and token
+  const netDb = async () => {
+    const pullNotes = async () => {
+      const r = await fetch('/api/notes', { cache: 'no-store', headers: { accept: 'application/json' } });
+      if (!r.ok || !(r.headers.get('content-type') || '').includes('json')) throw new Error('unreachable');
+      return (await r.json()).notes || [];
+    };
+    let last;
+    try { last = await pullNotes(); } catch { return null; }
+    const KEY = 'him-and-her-note-key';
+    let key = {};
+    try { key = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { key = {}; }
+    if (!key.id || !key.token) {
+      const rnd = () => crypto.randomUUID().replace(/-/g, '');
+      key = { id: rnd(), token: rnd() + rnd() };
+      try { localStorage.setItem(KEY, JSON.stringify(key)); } catch { /* the note still pins, but cannot be edited from a new visit */ }
+    }
+    const subs = new Set();
+    const snap = () => ({ docs: last.map((n) => ({ id: n.id, data: () => n })), metadata: { fromCache: false } });
+    const refresh = async () => { last = await pullNotes(); subs.forEach((s) => s.ok(snap())); };
+    const send = async (method, extra) => {
+      const r = await fetch('/api/notes', { method, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: key.id, token: key.token, ...extra }) });
+      if (!r.ok) { const err = new Error('rejected'); err.code = (await r.json().catch(() => ({}))).error; throw err; }
+      refresh().catch(() => {});
+    };
+    const api = {
+      collection: () => ({ orderBy: () => ({ limit: () => ({ onSnapshot: (ok, bad) => {
+        const s = { ok, bad };
+        subs.add(s);
+        ok(snap());
+        const t = setInterval(() => refresh().catch(() => bad && bad()), 30000);
+        return () => { clearInterval(t); subs.delete(s); };
+      } }) }) }),
+      doc: (path) => {
+        const id = path.split('/')[1];
+        return {
+          set: (v) => send('POST', { from: v.from, message: v.message }),
+          delete: () => send('DELETE'),
+          get: async () => { const n = last.find((x) => x.id === id); return { exists: !!n, data: () => n }; },
+        };
+      },
+    };
+    return { api, id: key.id };
+  };
+
   (async () => {
     const offline = () => { status.textContent = 'The wall shows on the published page.'; };
-    if (!window.claude || typeof window.claude.use !== 'function') return offline();
-    db = await window.claude.use('db');
-    if (!db) return offline();
-    const user = await window.claude.use('user');
-    if (user) {
-      me = await user.id();
-      owner = !!(await user.isOwner());
-      if (await user.can('data.write') === false) lock('You can read the wall. Pinning a note needs Contributor access to this page.');
+    if (!window.claude || typeof window.claude.use !== 'function') {
+      const net = await netDb();
+      if (!net) return offline();
+      db = net.api;
+      me = net.id;
+    } else {
+      db = await window.claude.use('db');
+      if (!db) return offline();
+      const user = await window.claude.use('user');
+      if (user) {
+        me = await user.id();
+        owner = !!(await user.isOwner());
+        if (await user.can('data.write') === false) lock('You can read the wall. Pinning a note needs Contributor access to this page.');
+      }
     }
     const timer = setTimeout(() => { status.textContent = docs.length ? 'These notes may be out of date: the wall cannot be reached right now.' : 'The wall cannot be reached right now.'; }, 10000);
     db.collection('notes').orderBy('at', 'desc').limit(120).onSnapshot((snap) => {

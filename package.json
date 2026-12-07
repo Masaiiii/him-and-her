@@ -1,0 +1,8 @@
+{
+  "name": "him-and-her",
+  "private": true,
+  "description": "A page for two best friends. The note wall runs on a Netlify Function with Netlify Blobs.",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12"
+  }
+}
